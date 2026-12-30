@@ -1,0 +1,55 @@
+# Meal-prep app — handoff for the next AI session
+
+Written 2026-12-21 by DJ's Claude session. DJ paused here. Read this first, then verify the state below before acting.
+
+## How to work with DJ (non-negotiable)
+- The pipeline is init-work → spec-work → do-work (`~/.ai-resources/skills/*/SKILL.md`). Run init-work first, write a spec in `~/Repos/clients/solutions/specs/meal-prep/`, get an explicit "approved", then build. "Go ahead" is not approval.
+- Session hash for every meal-prep spec: `04809855` (file names `04809855-meal-prep-<slug>.md`). Use `04809855-meal-prep-users.md` as the template for format.
+- Caveman ultra reply style (terse, no filler). Code, commits and security text stay normal prose.
+- Command gate: do not run shell commands (including read-only ones) unless DJ says "you run it" for that command or batch. Present the command and ask. File tools (Read, Edit, Write) are fine inside an approved spec. Approval does not carry to later commands.
+- Number open questions and open items 1., 2., 3. so DJ can answer by number.
+- DJ makes and pushes branches and does merges unless they explicitly ask otherwise. Commit messages end with the Co-Authored-By line from the session's attribution reminder.
+- Only stop servers you started. Never open the real `meal-prep.db` in tests or smoke runs; use `:memory:` or a scratch copy.
+- Never put olives in any recipe (olive oil is fine).
+
+## Repos and paths
+- App: `/Users/davidhelfrich/Documents/Professional/work/DigitalEnthusiast/Entities/djhelfrich/meal-prep/` (GitHub `djhelfrich/got-vittles-meal-prep-app`). Bun + SQLite, localhost only, Bootstrap 6 alpha served from `node_modules`. Run: `bun run start` (port 3000). Tests: `bun test` (126 passing at hand-off).
+- Specs: `/Users/davidhelfrich/Repos/clients/solutions/specs/meal-prep/` (GitHub `djhelfrich/my-solutions`). Branch `specs-g3-u1` was pushed with the G3 and U1 specs; check whether it was merged.
+- Cheat sheets for reusable commands: `/Users/davidhelfrich/Repos/clients/solutions/cheat-sheets/` (not created yet).
+
+## Done (on main in the app repo, per DJ)
+B planner, meals model, recipes, shopping list, home dashboard, header carousel, color theme, logo and dark theme, G1, G2a (four stacked weeks), G2b (five meals, palette), G2c (tap-to-place palette), G3 (shopping window), U1 (users). DJ said the U1 commit, push and merge were done; verify with `git log` before assuming.
+
+## Design facts you will need
+- Per-user data lives in new tables (`users`, `plans_u`, `plan_recipes_u`, `plan_meals_v3`, `shop_checks_u`, `pantry_u`, `user_settings`), created and filled once from the old tables by `users.ts` (`ensureUsersSchema`, marker `users_migrated`). The old tables (`plans`, `plan_recipes`, `plan_meals_v2`, `shop_checks`, `pantry`, `settings`, `plan_slots`, `plan_meals`) are never dropped or edited; only read by the migrations.
+- Every per-user function ends in `user = CURRENT_USER` (`"DJH"`, from `favorites.ts`). New per-user code follows the same pattern. Shared: `recipes`, `ingredients`, `shop_kind`.
+- Selected user = cookie `user=<name>`, read in `server.ts`; no sign-in until Phase 2. The navbar selector is a `<!--user-nav-->` placeholder in `ui.ts` swapped in by `withSelector` in `server.ts`.
+- Shopping window (`/shop?start=`): Stock merged across four weeks, Fresh for one chosen week. Fresh vs Stock default comes from `FRESH` and `STOCK_RE` in `shop.ts`; DJ fixes names with the "Move to Fresh/Stock" button (`shop_kind`). A tap writes check rows for every week the line covers.
+- Locked weeks use the `[data-locked]` CSS rule in `ui.ts` (green background, black text) on `/plan` and the home card.
+- Tests that simulate old databases (two in `plan.test.ts`) seed the old `plan_recipes` table in their setup because the pool now lives in `plan_recipes_u`.
+
+## Update 2026-12-29 (read this before the sections around it)
+- U1 is merged (PR #8). D1, the daily food log, is built on app branch `food-log`: spec `04809855-meal-prep-log.md` with Amendments 1 and 2, 135 tests passing. New files `log.ts`, `log-routes.ts`, `log.test.ts`; table `meal_log`. Check that the commit, push and merge were done.
+- Phone-width check (AC9) was not confirmed. Before the first start on the real `meal-prep.db`, back it up to `meal-prep.db.pre-d1`.
+- DJ has changes and additions to D1 for next session: ask what they are, then amend or write a new spec.
+- D is split: D2 shop-list "maybe on hand" hint from skipped or eaten-out meals, D3 history page; ratings and graphs deferred. Phone access over cellular: Tailscale proposed, not set up.
+
+## What is left
+1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
+2. **Phase 2** — AWS move: Lambda, DynamoDB and Google sign-in in `infra/`, `frontend/`, `backend/`. It is modeled on DJ's `ai-chat-window` repo; ask DJ for explicit OK before reading that repo. Replace the cookie selector with Google sign-in. Do D first so the DynamoDB schema matches the final per-user data shape.
+3. Later: notifications and list delivery for shopping (shop on Saturday or Sunday before the week), a household shopping list, user deletion, dropping the old tables (a separate cleanup spec).
+
+## Housekeeping DJ may still want
+- The five or six old merged local branches (home-dashboard, monthly-calendar, stacked-plan, color-theme, five-slots, recipe-palette) were kept on purpose; do not delete them unasked.
+- Real DB backup before U1: `meal-prep.db.pre-u1` in the app folder. First start of the new code migrates the real `meal-prep.db`; to roll back, stop the server and copy the backup over it.
+- DJ planned to add users JSchmo, Sledey and Mikey2Bags in Settings after the merge.
+- Port 3000 server must be restarted to pick up new code. Port 3001 was busy with a process that is not Claude's; do not touch it. Smoke runs used 3101 and 3102.
+- Git committer identity was auto-configured (`David Helfrich <davidhelfrich@Davids-MacBook-Pro.local>`); DJ may want to set it.
+
+## Smoke test recipe (needs DJ's "you run it" each time)
+Scratch dir under the session scratchpad; `cp meal-prep.db` there; symlink `node_modules` and `assets` into it; run `PORT=<free> bun run <app>/server.ts` from the scratch dir so it opens the copy. zsh does not word-split unquoted variables: use `IFS=: read -r a b c <<< "$x"` in loops.
+
+## First steps for the next session
+1. Read this file and the approved specs `04809855-meal-prep-shop-window.md` and `04809855-meal-prep-users.md`.
+2. Ask DJ to confirm the state (app repo on main with U1 merged, tests green) rather than running git yourself.
+3. Ask which to start: D or Phase 2 (recommend D), then run init-work.
