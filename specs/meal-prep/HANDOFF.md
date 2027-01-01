@@ -34,6 +34,11 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - DJ has changes and additions to D1 for next session: ask what they are, then amend or write a new spec.
 - D is split: D2 shop-list "maybe on hand" hint from skipped or eaten-out meals, D3 history page; ratings and graphs deferred. Phone access over cellular: Tailscale proposed, not set up.
 
+## Update 2027-01-01
+- D1 is merged (app PR #9, specs PR #2); no D1 changes wanted.
+- D2 "maybe on hand" shop hint is built (spec `04809855-meal-prep-on-hand-hint.md`): 139 tests pass and DJ's smoke test looked good. Commit, push and merge are DJ's; check they were done.
+- Next in D: D3 history page.
+
 ## What is left
 1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
 2. **Phase 2** — AWS move: Lambda, DynamoDB and Google sign-in in `infra/`, `frontend/`, `backend/`. It is modeled on DJ's `ai-chat-window` repo; ask DJ for explicit OK before reading that repo. Replace the cookie selector with Google sign-in. Do D first so the DynamoDB schema matches the final per-user data shape.
