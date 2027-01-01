@@ -37,7 +37,10 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 ## Update 2027-01-01
 - D1 is merged (app PR #9, specs PR #2); no D1 changes wanted.
 - D2 "maybe on hand" shop hint is built (spec `04809855-meal-prep-on-hand-hint.md`): 139 tests pass and DJ's smoke test looked good. Commit, push and merge are DJ's; check they were done.
-- Next in D: D3 history page.
+- D3 is split, in order: D3a change and usage tracking, D3b history page with metrics (eating out, common foods and favorites, fresh produce counts, plan adherence, grocery list size, snack habit), D3c user picks shown metrics, D3d waste/spoiled guess. No new taps; phone-specific views get their own later spec.
+- D3a is built (spec `04809855-meal-prep-events.md`): 145 tests pass and DJ's smoke test showed events recorded. Commit and merge are DJ's; check. Before the first real start, back up `meal-prep.db` to `meal-prep.db.pre-d3a`.
+- Smoke server on a DB copy: `bash ~/Repos/clients/solutions/cheat-sheets/meal-prep-smoke.sh`.
+- Next: D3b.
 
 ## What is left
 1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
