@@ -46,7 +46,9 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - D3c choose and save History filters is built (spec `04809855-meal-prep-history-filters.md`): 152 tests pass; app branch `history-filters`, specs branch `specs-d3c`. Smoke result not reported. Merge after D3b.
 - D3d mark wasted food is built (spec `04809855-meal-prep-waste.md`): 155 tests pass; app branch `waste-log`, specs branch `specs-d3d`. Smoke result not reported. Merge after D3c.
 - That completes D. Merge order, app: `on-hand-hint`, `event-tracking`, `history-page`, `history-filters`, `waste-log`; specs: `specs-d2`, `specs-d3a`, `specs-d3b`, `specs-d3c`, `specs-d3d`. Back up `meal-prep.db` before the first real start.
-- Next: Phase 2 (AWS).
+- D2 to D3d are merged (app PRs #10-14, specs PRs #3-7).
+- UI1 (theme, Today flyout, header, phone favorites; spec `04809855-meal-prep-ui-polish.md`) and UI2 (upright-phone menu; `04809855-meal-prep-phone-menu.md`) are built: 159 tests pass; app branch `ui-polish`, specs branch `specs-ui1`, not merged. DJ's final visual check not reported.
+- Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
 
 ## What is left
 1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
