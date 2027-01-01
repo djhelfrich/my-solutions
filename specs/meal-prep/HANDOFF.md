@@ -43,7 +43,8 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - D3a app and specs are committed and pushed (branches `event-tracking`, `specs-d3a`).
 - D3b history page is built (spec `04809855-meal-prep-history.md`): 150 tests pass; app branch `history-page`, specs branch `specs-d3b`. Smoke result not reported. Merges are DJ's (D2, D3a, D3b in that order).
 - Phone testing waits for the AWS deploy; no Tailscale step.
-- Next: D3c (pick which metrics show), then D3d (waste).
+- D3c choose and save History filters is built (spec `04809855-meal-prep-history-filters.md`): 152 tests pass; app branch `history-filters`, specs branch `specs-d3c`. Smoke result not reported. Merge after D3b.
+- Next: D3d waste. The user marks waste; no guessing.
 
 ## What is left
 1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
