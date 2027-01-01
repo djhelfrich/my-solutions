@@ -40,7 +40,10 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - D3 is split, in order: D3a change and usage tracking, D3b history page with metrics (eating out, common foods and favorites, fresh produce counts, plan adherence, grocery list size, snack habit), D3c user picks shown metrics, D3d waste/spoiled guess. No new taps; phone-specific views get their own later spec.
 - D3a is built (spec `04809855-meal-prep-events.md`): 145 tests pass and DJ's smoke test showed events recorded. Commit and merge are DJ's; check. Before the first real start, back up `meal-prep.db` to `meal-prep.db.pre-d3a`.
 - Smoke server on a DB copy: `bash ~/Repos/clients/solutions/cheat-sheets/meal-prep-smoke.sh`.
-- Next: D3b.
+- D3a app and specs are committed and pushed (branches `event-tracking`, `specs-d3a`).
+- D3b history page is built (spec `04809855-meal-prep-history.md`): 150 tests pass; app branch `history-page`, specs branch `specs-d3b`. Smoke result not reported. Merges are DJ's (D2, D3a, D3b in that order).
+- Phone testing waits for the AWS deploy; no Tailscale step.
+- Next: D3c (pick which metrics show), then D3d (waste).
 
 ## What is left
 1. **D** — intake log, ratings (flavor, fullness, crash after), history and graphs, per-day portion tracking. Per-user, so build on the `user = CURRENT_USER` pattern. Probably over 7 story points: propose a breakdown in init-work. For graphs follow the dataviz skill.
