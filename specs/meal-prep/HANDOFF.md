@@ -48,6 +48,9 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - That completes D. Merge order, app: `on-hand-hint`, `event-tracking`, `history-page`, `history-filters`, `waste-log`; specs: `specs-d2`, `specs-d3a`, `specs-d3b`, `specs-d3c`, `specs-d3d`. Back up `meal-prep.db` before the first real start.
 - D2 to D3d are merged (app PRs #10-14, specs PRs #3-7).
 - UI1 (theme, Today flyout, header, phone favorites; spec `04809855-meal-prep-ui-polish.md`) and UI2 (upright-phone menu; `04809855-meal-prep-phone-menu.md`) are built: 159 tests pass; app branch `ui-polish`, specs branch `specs-ui1`, not merged. DJ's final visual check not reported.
+- UI3 (planner columns, centered links, softer green, no maximum width; spec `04809855-meal-prep-plan-columns.md`): 161 tests pass; app branch `ui-plan-columns` (on top of `ui-polish`), specs branch `specs-ui3`, not merged.
+- UI4 (day-at-a-time planner on upright phones; `04809855-meal-prep-phone-planner.md`) is approved and next to build.
+- DJ's rule: never cap the width; layouts keep growing on very large screens.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
 
 ## What is left
