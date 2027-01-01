@@ -51,6 +51,7 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - UI3 (planner columns, centered links, softer green, no maximum width; spec `04809855-meal-prep-plan-columns.md`): 161 tests pass; app branch `ui-plan-columns` (on top of `ui-polish`), specs branch `specs-ui3`, not merged.
 - UI4 (day-at-a-time planner on upright phones; `04809855-meal-prep-phone-planner.md`) is built: 162 tests pass, DJ confirmed it works. At DJ's ask UI1 to UI4 were then sent to `main` by PR (this replaces the "not merged" notes above; check `git log`).
 - DJ's rule: never cap the width; layouts keep growing on very large screens.
+- UI5 (picked recipe purple, drop slots green, no link underlines; spec `04809855-meal-prep-pick-highlight.md`): app branch `ui-pick-highlight`, specs branch `specs-ui5`, not merged. 163 tests passed before the color and underline changes; not rerun since.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
 
 ## What is left
