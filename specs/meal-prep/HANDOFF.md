@@ -52,8 +52,9 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - UI4 (day-at-a-time planner on upright phones; `04809855-meal-prep-phone-planner.md`) is built: 162 tests pass, DJ confirmed it works. At DJ's ask UI1 to UI4 were then sent to `main` by PR (this replaces the "not merged" notes above; check `git log`).
 - DJ's rule: never cap the width; layouts keep growing on very large screens.
 - UI5 (picked recipe purple, drop slots green, no link underlines; spec `04809855-meal-prep-pick-highlight.md`): merged into `main` (app PR #18, specs PR #11), 163 tests passed.
-- UI6 (phone menu sheet, folding planner controls; spec `04809855-meal-prep-phone-menu-controls.md`): 164 tests pass; app branch `ui-phone-menu`, specs branch `specs-ui6`, not merged.
-- UI7 (three recipe cards and half side padding on phones; spec `04809855-meal-prep-phone-recipe-cards.md`): approved, build next.
+- UI6 (phone menu sheet, folding planner controls; spec `04809855-meal-prep-phone-menu-controls.md`): 164 tests pass; sent to `main` by PR at DJ's ask.
+- UI7 (three recipe cards and half side padding on phones; spec `04809855-meal-prep-phone-recipe-cards.md`): 165 tests pass, DJ says it looks good; sent to `main` with UI6.
+- `bash start-local.sh` (app root) stops an older app server on port 3000 and starts one with auto-reload; not yet run.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
 
 ## What is left
