@@ -36,6 +36,7 @@ Table `gv-app` (on-demand, encrypted):
 | Partition key | Sort key | Holds |
 |---|---|---|
 | `EMAIL#<email>` | `INVITE` | household, role, invited by |
+| `EMAIL#<email>` | `MFA` | sealed authenticator secret, tries, lock |
 | `USER#<id>` | `PROFILE` | name, household, role |
 | `SESSION#<hash>` | `SESSION` | signed-in session, removed by TTL |
 | `RECIPES` | `RECIPE#<id>` | recipe with its ingredients, links, photo key, added by |

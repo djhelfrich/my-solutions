@@ -4,7 +4,7 @@ title: "Got Vittles on AWS: authenticator code (task 3b)"
 author: DJ
 scribe: Karl
 created: 2027-01-02
-completion_date:
+completion_date: 2027-01-02
 story_points: 4
 status: draft
 ---
@@ -56,6 +56,11 @@ Claude writes the files; DJ runs every command.
 ## Risks and open items
 1. The QR code needs one small third-party library in the write Lambda.
 2. A lost phone means waiting for DJ; DJ's own reset needs the AWS sign-in.
+
+## Results (2027-01-02)
+1. `bun test`: 242 pass, 0 fail. Applied by DJ: 5 added, 5 changed, 0 destroyed.
+2. DJ set up the authenticator by QR code and signed in on gotvittles.com.
+3. AC2 to AC6 are covered by tests only, not checked on the live site.
 
 ## Approval
 - [x] DJ, 2027-01-02 ("2 yes")
