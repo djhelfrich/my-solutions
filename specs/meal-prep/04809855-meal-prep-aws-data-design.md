@@ -37,6 +37,7 @@ Table `gv-app` (on-demand, encrypted):
 |---|---|---|
 | `EMAIL#<email>` | `INVITE` | household, role, invited by |
 | `USER#<id>` | `PROFILE` | name, household, role |
+| `SESSION#<hash>` | `SESSION` | signed-in session, removed by TTL |
 | `RECIPES` | `RECIPE#<id>` | recipe with its ingredients, links, photo key, added by |
 | `RECIPES` | `FAV#<recipe>#<user>` | favorite |
 | `HH#<id>` | `MEMBER#<user>` | name, role |
