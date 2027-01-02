@@ -86,6 +86,7 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - Task 6c is done (spec `04809855-meal-prep-aws-plan-lock.md`): batches, week multiplier and lock work on AWS, which finishes the planner. Next: shopping and pantry (needs splitting).
 - Shopping is split (approved): 7a list, 7b added items, 7c Pantry Items, 7d flags and the Pantry popup. Plans, pantry and added items start empty on AWS.
 - Task 7a is done (spec `04809855-meal-prep-aws-shopping.md`): the shopping list works on gotvittles.com from the AWS plan. Next: 7b.
+- Task 7b is done (spec `04809855-meal-prep-aws-added-items.md`): "+ Add item" works on gotvittles.com, one list per household. Next: 7c Pantry Items.
 - UI8 (full-width form fields on upright phones, a rule for new forms too; spec `04809855-meal-prep-phone-form-width.md`): 173 tests pass; sent to `main` by PR at DJ's ask. Visual check not reported.
 - Inventory split, in order: INV2 low warning (qty 1 or less and not enough for 2 average recipes), INV3 staples onto the shop list when low or out, INV4 "Got it" popup adds to inventory (asks how many). Later: households with head-of-household approval (needs real logins, AWS stage) and subtracting stock when cooking.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
