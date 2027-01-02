@@ -84,6 +84,8 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - Task 6a is done (spec `04809855-meal-prep-aws-plan-view.md`): plan and calendar can be viewed and settings saved on gotvittles.com. DJ chose not to copy local plans, so they start empty there. "Today" is US Eastern. Next: 6b planning, then 6c batches, week multiplier and lock.
 - Task 6b is done (spec `04809855-meal-prep-aws-planning.md`): planning works on gotvittles.com, and the AWS plan is now the real one. The local shopping list does not see it. Next: 6c.
 - Task 6c is done (spec `04809855-meal-prep-aws-plan-lock.md`): batches, week multiplier and lock work on AWS, which finishes the planner. Next: shopping and pantry (needs splitting).
+- Shopping is split (approved): 7a list, 7b added items, 7c Pantry Items, 7d flags and the Pantry popup. Plans, pantry and added items start empty on AWS.
+- Task 7a is done (spec `04809855-meal-prep-aws-shopping.md`): the shopping list works on gotvittles.com from the AWS plan. Next: 7b.
 - UI8 (full-width form fields on upright phones, a rule for new forms too; spec `04809855-meal-prep-phone-form-width.md`): 173 tests pass; sent to `main` by PR at DJ's ask. Visual check not reported.
 - Inventory split, in order: INV2 low warning (qty 1 or less and not enough for 2 average recipes), INV3 staples onto the shop list when low or out, INV4 "Got it" popup adds to inventory (asks how many). Later: households with head-of-household approval (needs real logins, AWS stage) and subtracting stock when cooking.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
