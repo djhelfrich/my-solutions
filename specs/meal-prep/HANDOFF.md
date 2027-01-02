@@ -55,7 +55,8 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - UI6 (phone menu sheet, folding planner controls; spec `04809855-meal-prep-phone-menu-controls.md`): 164 tests pass; sent to `main` by PR at DJ's ask.
 - UI7 (three recipe cards and half side padding on phones; spec `04809855-meal-prep-phone-recipe-cards.md`): 165 tests pass, DJ says it looks good; sent to `main` with UI6.
 - `bash start-local.sh` (app root) stops an older app server on port 3000 and starts one with auto-reload (real database).
-- INV1 inventory page (spec `04809855-meal-prep-inventory.md`, with Amendment 1: labels and unit drop-down): app branch `inventory`, specs branch `specs-inv1`, pushed, not merged. 172 tests passed before the last drop-down and label edits; not rerun since.
+- INV1 inventory page (spec `04809855-meal-prep-inventory.md`, with Amendment 1: labels and unit drop-down): app branch `inventory`, specs branch `specs-inv1`, merged into `main` (app PR #21, specs PR #13), 172 tests passed.
+- UI8 (full-width form fields on upright phones, a rule for new forms too; spec `04809855-meal-prep-phone-form-width.md`): 173 tests pass; sent to `main` by PR at DJ's ask. Visual check not reported.
 - Inventory split, in order: INV2 low warning (qty 1 or less and not enough for 2 average recipes), INV3 staples onto the shop list when low or out, INV4 "Got it" popup adds to inventory (asks how many). Later: households with head-of-household approval (needs real logins, AWS stage) and subtracting stock when cooking.
 - Next: more UI/UX rounds from DJ. Phase 2 (AWS) starts only after DJ has gone through all UI and UX. Reading `ai-chat-window` is OK'd.
 
