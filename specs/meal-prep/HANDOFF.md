@@ -72,7 +72,8 @@ B planner, meals model, recipes, shopping list, home dashboard, header carousel,
 - Shop from Home and added items (spec `...-shop-from-home.md`, approved): in `extras.ts`, with the "Add item" popup (amendment 1). 220 tests pass, DJ approved, sent to `main` by PR.
 - "Cooked it" (spec `...-cooked-it.md`) in `cook.ts`: 223 tests pass, DJ approved, sent to `main` by PR. Backup `meal-prep.db.pre-cooked`.
 - Servings left (spec `...-servings-left.md`, with amendment 1: no "Cooked it" on the Today card): 225 tests pass, DJ approved, sent to `main` by PR. 
-- "Not taken" list (spec `...-not-taken.md`): 226 tests pass, DJ approved, sent to `main` by PR. Backup `meal-prep.db.pre-skips`. Next in the agreed split: Tossed or Wasted lowers Pantry Items. Backup `meal-prep.db.pre-extras` exists. Spacing change is merged.
+- "Not taken" list (spec `...-not-taken.md`): 226 tests pass, DJ approved, sent to `main` by PR. Backup `meal-prep.db.pre-skips`. 
+- "+ Wasted" lowers Pantry Items and servings (spec `...-waste-lowers.md`): 229 tests pass, DJ approved, sent to `main` by PR. Backup `meal-prep.db.pre-waste`. The auto-subtract split is complete; AWS waits until DJ has been through all UI and UX. Backup `meal-prep.db.pre-extras` exists. Spacing change is merged.
 - Next: auto-subtract step 2, recipe fields (youtube, web, instagram links; image by upload and by web address).
 - UI8 (full-width form fields on upright phones, a rule for new forms too; spec `04809855-meal-prep-phone-form-width.md`): 173 tests pass; sent to `main` by PR at DJ's ask. Visual check not reported.
 - Inventory split, in order: INV2 low warning (qty 1 or less and not enough for 2 average recipes), INV3 staples onto the shop list when low or out, INV4 "Got it" popup adds to inventory (asks how many). Later: households with head-of-household approval (needs real logins, AWS stage) and subtracting stock when cooking.
