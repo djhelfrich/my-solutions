@@ -107,6 +107,19 @@ None.
 3. Bun with SQLite does not run on Lambda as it is; all data code is rewritten in the later tasks.
 4. Favorite names on a recipe would be visible across households.
 
+## Query check (AC2), 2027-01-02
+Checked the app's queries in `db.ts`, `plan.ts`, `shop.ts`, `log.ts`, `cook.ts`, `inventory.ts`, `waste.ts`, `history.ts`, `extras.ts`, `favorites.ts` and `events.ts`: every screen loads by key lookups and queries, with no table scan. What the move must add:
+
+| Need | Addition |
+|---|---|
+| Recipe names stay unique | `RECIPES` / `NAME#<lower-case name>`, written in the same transaction as the recipe |
+| Recipe ids stay numbers in addresses | `RECIPES` / `COUNTER`, increased atomically; imported recipes keep their ids |
+| Pantry item names stay unique | `HH#<id>` / `ITEMNAME#<name key>`, same transaction |
+| Active or deactivated per person | `HH#<id>` / `U#<user>#HIDDEN#<recipe>` |
+| "Favorited by" shows names | each `FAV#` row keeps the person's name |
+| Servings left counts everyone's Ate | read the household's `MEMBER#` rows, then each member's `LOG#` date range |
+| More than 1 MB of results | queries follow the paging key |
+
 ## Approval
 - [x] DJ, 2027-01-02 ("3 approve"), with the answers below.
 
